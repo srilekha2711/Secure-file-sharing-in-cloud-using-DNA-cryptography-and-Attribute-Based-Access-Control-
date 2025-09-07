@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="mb-3">
+    Logged in as {{ user }} | <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+<h3>Your Files</h3>
+<ul class="list-group mb-4">
+    {% for file in files %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ file['name'] }}
+        <a href="{{ url_for('download', file_id=file['id']) }}" class="btn btn-success btn-sm">Download & Decrypt</a>
+    </li>
+    {% else %}
+    <li class="list-group-item">No files found.</li>
+    {% endfor %}
+</ul>
+
+<h3>Upload New File</h3>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('upload') }}">
+    <div class="mb-3">
+        <label for="file" class="form-label">Choose File:</label>
+        <input type="file" name="file" class="form-control" id="file" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="department" class="form-label">Department Access:</label>
+        <select name="department" class="form-control" id="department" required>
+            <option value="">Select Department</option>
+            <option value="IT">IT Department</option>
+            <option value="Finance">Finance Department</option>
+            <option value="HR">HR Department</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="access_level" class="form-label">Access Level:</label>
+        <select name="access_level" class="form-control" id="access_level" required>
+            <option value="">Select Access Level</option>
+            <option value="public">Public</option>
+            <option value="restricted">Restricted</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload & Encrypt</button>
+</form>
+{% endblock %}

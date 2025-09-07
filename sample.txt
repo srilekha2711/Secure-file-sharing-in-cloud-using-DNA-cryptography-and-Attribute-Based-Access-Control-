@@ -1,0 +1,2 @@
+This is a test file to validate DNA cryptography encryption and upload.
+Secure file sharing project.

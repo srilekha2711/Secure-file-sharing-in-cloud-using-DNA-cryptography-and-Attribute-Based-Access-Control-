@@ -173,5 +173,5 @@ def root():
     return redirect(url_for('login'))
 
 if __name__ == '__main__':
-    print(USERS)
+    #print(USERS)
     app.run(debug=True)
